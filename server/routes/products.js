@@ -13,7 +13,15 @@ router.get('/', async (req, res) => {
   }
 });
 
-// Get product by ID
+// Search products
+router.get('/search', async (req, res) => {
+  const { query, category } = req.query;
+  try {
+    let sql = 'SELECT * FROM products WHERE 1=1';
+    const params = [];
+    
+    if (query) {
+      sql += ' AND name ILIKE 
 router.get('/:id', async (req, res) => {
   try {
     const result = await pool.query('SELECT * FROM products WHERE id = $1', [req.params.id]);
@@ -26,19 +34,26 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// Search products
-router.get('/search', async (req, res) => {
-  const { query, category } = req.query;
-  try {
-    let sql = 'SELECT * FROM products WHERE 1=1';
-    const params = [];
-    
-    if (query) {
-      sql += ' AND name ILIKE $' + (params.length + 1);
+module.exports = router;
+ + (params.length + 1);
       params.push(`%${query}%`);
     }
     if (category) {
-      sql += ' AND category = $' + (params.length + 1);
+      sql += ' AND category = 
+router.get('/:id', async (req, res) => {
+  try {
+    const result = await pool.query('SELECT * FROM products WHERE id = $1', [req.params.id]);
+    if (result.rows.length === 0) {
+      return res.status(404).json({ error: 'Product not found' });
+    }
+    res.json(result.rows[0]);
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to fetch product' });
+  }
+});
+
+module.exports = router;
+ + (params.length + 1);
       params.push(category);
     }
     
@@ -46,6 +61,19 @@ router.get('/search', async (req, res) => {
     res.json(result.rows);
   } catch (error) {
     res.status(500).json({ error: 'Search failed' });
+  }
+});
+
+// Get product by ID
+router.get('/:id', async (req, res) => {
+  try {
+    const result = await pool.query('SELECT * FROM products WHERE id = $1', [req.params.id]);
+    if (result.rows.length === 0) {
+      return res.status(404).json({ error: 'Product not found' });
+    }
+    res.json(result.rows[0]);
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to fetch product' });
   }
 });
 
