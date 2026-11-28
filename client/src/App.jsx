@@ -98,7 +98,7 @@ export default function App() {
         <section className="about-band" id="about"><div><p className="eyebrow">L'ESPRIT KAIROS</p><h2>Une boutique simple.<br/><em>Des choix réfléchis.</em></h2></div><p>Notre objectif : réunir progressivement des produits intéressants dans une expérience claire, pratique et agréable sur téléphone comme sur ordinateur.</p></section>
       </main>
 
-      <footer id="contact" className="footer"><div className="footer-top"><a className="brand footer-brand" href="#top"><span className="brand-mark">K</span><span>KAIROS<span className="brand-light"> STORE</span></span></a><p>Les bonnes trouvailles, au bon moment.</p><button className="footer-contact" onClick={() => window.location.href = 'mailto:contact@kairos-store.example'}>Nous contacter <ArrowRight size={16}/></button></div><div className="footer-bottom"><span>© 2026 Kairos Store — Site en construction.</span><span>Sénégal · Afrique francophone</span></div></footer>
+      <footer id="contact" className="footer"><div className="footer-top"><a className="brand footer-brand" href="#top"><span className="brand-mark">K</span><span>KAIROS<span className="brand-light"> STORE</span></span></a><p>Les bonnes trouvailles, au bon moment.</p><span className="footer-contact">Coordonnées de contact à définir <ArrowRight size={16}/></span></div><div className="footer-bottom"><span>© 2026 Kairos Store — Site en construction.</span><span>Sénégal · Afrique francophone</span></div></footer>
     </div>
   );
 }
